@@ -1,36 +1,66 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import BackToTop from "./components/BackToTop";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import HowWeWork from "./pages/HowWeWork";
 import Contact from "./pages/Contact";
 import BookConsultation from "./pages/BookConsultation";
+
+function NotFound() {
+  return (
+    <section className="section">
+      <div className="container">
+        <div className="card-elevated success-card">
+          <span className="section-badge">404 &bull; Page Not Found</span>
+          <h1 className="section-title" style={{ marginTop: "0.5rem" }}>
+            We Couldn&apos;t Find That Page
+          </h1>
+          <p className="section-subtitle" style={{ marginBottom: "1.75rem" }}>
+            The page you requested may have moved or is unavailable. Return to
+            our homepage or explore our practice areas.
+          </p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+            <Link to="/" className="btn btn-primary">
+              Go to Homepage
+            </Link>
+            <Link to="/book-consultation" className="btn btn-outline">
+              Book Consultation
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="app-layout">
-        {/* Common Navbar */}
         <Navbar />
 
-        {/* Page Content */}
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/how-we-work" element={<HowWeWork />} />
             <Route path="/contact" element={<Contact />} />
-            <Route
-              path="/book-consultation"
-              element={<BookConsultation />}
-            />
+            <Route path="/book-consultation" element={<BookConsultation />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
+
         <Footer />
+        <BackToTop />
       </div>
     </BrowserRouter>
   );
