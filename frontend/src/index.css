@@ -1,70 +1,55 @@
 /* ==========================================================================
-   YSA Chartered Accountants - Minimalist Red, White & Black Design System
+   YSA & Associates, Chartered Accountants - Design Tokens & Base Styles
    ========================================================================== */
 
 :root {
-  /* Brand Palette - Restrained Crimson Red, Crisp White & Matte Black */
-  --color-primary: #a31c20;
-  --color-primary-hover: #871519;
-  --color-primary-active: #6d1013;
-  --color-primary-light: #fdf4f4;
-  --color-primary-muted: rgba(163, 28, 32, 0.08);
-  --color-primary-rgb: 163, 28, 32;
+  /* Brand Palette */
+  --color-primary: #9b1c1f;
+  --color-primary-hover: #8a171b;
+  --color-primary-light: #b02228;
+  --color-primary-gradient-end: #c8353c;
 
-  /* True Neutral Blacks & Charcoals (Zero Blue Tint) */
-  --color-dark: #121212;
-  --color-dark-surface: #1c1c1c;
-  --color-dark-elevated: #262626;
-  --color-secondary: #121212;
-  --color-secondary-hover: #242424;
-  --color-dark-rgb: 18, 18, 18;
+  /* Ink & Neutrals */
+  --color-ink: #141012;
+  --color-dark: #141012;
+  --color-dark-band: #120a0c;
+  --color-body: #5a5256;
+  --color-muted: #7a7075;
 
-  /* Surfaces - Calm Whites & Warm-Neutral Paper Greys */
+  /* Surfaces & Tints */
   --color-bg: #ffffff;
-  --color-bg-subtle: #fafafa;
-  --color-bg-alt: #f4f4f4;
-  --color-bg-card: #ffffff;
+  --color-blush: #fbf4f3;
+  --color-bg-subtle: #fbf4f3;
+  --color-tint-pill: #fbedec;
+  --color-tint-pill-border: #f1d3d1;
 
-  /* Typography Colors */
-  --color-text-main: #141414;
-  --color-text-secondary: #525252;
-  --color-text-muted: #737373;
-  --color-text-light: #a3a3a3;
-  --color-text-inverse: #ffffff;
+  /* Hairlines & Borders */
+  --color-border: #efe4e3;
+  --color-border-secondary-btn: #dccfce;
 
-  /* Hairline Borders & Dividers */
-  --color-border: #e6e6e6;
-  --color-border-subtle: #f1f1f1;
-  --color-border-dark: #d4d4d4;
+  /* Shadows */
+  --shadow-card: 0 20px 50px rgba(110, 25, 28, 0.08);
+  --shadow-elevated: 0 40px 80px rgba(110, 25, 28, 0.16);
+  --shadow-button: 0 12px 28px rgba(155, 28, 31, 0.24);
+  --shadow-button-hover: 0 16px 34px rgba(138, 23, 27, 0.32);
 
-  /* Soft, Soothing Elevation */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.07);
-  --shadow-xl: 0 22px 48px rgba(0, 0, 0, 0.12);
-  --shadow-primary: 0 4px 14px rgba(163, 28, 32, 0.18);
-
-  /* Border Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-full: 9999px;
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-card-lg: 28px;
+  --radius-input: 14px;
+  --radius-tile: 14px;
 
   /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Gentle Transitions */
-  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-normal: 280ms cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion */
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Global Reset & Base Setup */
 *,
 *::before,
 *::after {
@@ -83,9 +68,11 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--color-text-main);
-  background-color: var(--color-bg);
+  font-size: clamp(1rem, 0.98rem + 0.2vw, 1.125rem);
+  font-weight: 400;
   line-height: 1.65;
+  color: var(--color-body);
+  background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -106,19 +93,21 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--color-dark);
-  font-weight: 700;
-  line-height: 1.22;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 p {
   margin: 0;
-  color: var(--color-text-secondary);
+  color: var(--color-body);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 a {
@@ -141,4 +130,18 @@ svg {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

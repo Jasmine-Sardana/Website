@@ -9,18 +9,21 @@ import BackToTop from "./components/BackToTop";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import HowWeWork from "./pages/HowWeWork";
 import Contact from "./pages/Contact";
 import BookConsultation from "./pages/BookConsultation";
 
 function NotFound() {
   return (
-    <section className="section">
+    <section className="section hero-motif" style={{ paddingTop: "8.5rem" }}>
       <div className="container">
         <div className="card-elevated success-card">
-          <span className="section-badge">404 &bull; Page Not Found</span>
+          <span className="pill-badge">
+            <span className="pill-badge-dot" aria-hidden="true" />
+            <span>404 &bull; Page Not Found</span>
+          </span>
           <h1 className="section-title" style={{ marginTop: "0.5rem" }}>
-            We Couldn&apos;t Find That Page
+            We Couldn&apos;t Find{" "}
+            <span className="heading-accent">That Page</span>
           </h1>
           <p className="section-subtitle" style={{ marginBottom: "1.75rem" }}>
             The page you requested may have moved or is unavailable. Return to
@@ -52,7 +55,6 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/how-we-work" element={<HowWeWork />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/book-consultation" element={<BookConsultation />} />
             <Route path="*" element={<NotFound />} />

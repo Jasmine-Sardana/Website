@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { PhoneIcon, MailIcon, CalendarIcon } from "./Icons";
+import ysaLogo from "../assets/ysa-logo.png";
 import "./Navbar.css";
 
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Services", path: "/services" },
-  { name: "How We Work", path: "/how-we-work" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -17,9 +17,10 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
+      setIsScrolled(window.scrollY > 18);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -57,25 +58,27 @@ function Navbar() {
             onClick={closeMenu}
             aria-label="YSA Chartered Accountants Homepage"
           >
-            <div className="logo-circle" aria-hidden="true">
-              <span>YSA</span>
-            </div>
+            <img
+              src={ysaLogo}
+              alt="YSA & Associates logo"
+              className="logo-img"
+              width="46"
+              height="46"
+            />
             <div className="brand-text">
-              <span className="brand-name">
-                YSA <span className="brand-accent">&amp; Associates</span>
-              </span>
-              <span className="brand-tagline">Chartered Accountants</span>
+              <span className="brand-name">Yash Sardana &amp; Associates</span>
+              <span className="brand-tagline">Cost Accountant</span>
             </div>
           </Link>
 
           <nav className="desktop-nav" aria-label="Main Navigation">
-            <ul className="nav-links-list">
+            <ul className="nav-pill-group">
               {navLinks.map((link) => (
                 <li key={link.path}>
                   <NavLink
                     to={link.path}
                     className={({ isActive }) =>
-                      isActive ? "nav-item-link active" : "nav-item-link"
+                      isActive ? "nav-pill-link active" : "nav-pill-link"
                     }
                     end={link.path === "/"}
                   >
@@ -84,7 +87,9 @@ function Navbar() {
                 </li>
               ))}
             </ul>
+          </nav>
 
+          <div className="navbar-cta-wrap">
             <NavLink
               to="/book-consultation"
               className={({ isActive }) =>
@@ -94,7 +99,7 @@ function Navbar() {
               <CalendarIcon size={15} />
               <span>Book Consultation</span>
             </NavLink>
-          </nav>
+          </div>
 
           <button
             type="button"
@@ -127,12 +132,16 @@ function Navbar() {
       >
         <div className="mobile-drawer-header">
           <Link to="/" className="navbar-brand" onClick={closeMenu}>
-            <div className="logo-circle" aria-hidden="true">
-              <span>YSA</span>
-            </div>
+            <img
+              src={ysaLogo}
+              alt="YSA & Associates logo"
+              className="logo-img"
+              width="42"
+              height="42"
+            />
             <div className="brand-text">
-              <span className="brand-name">YSA</span>
-              <span className="brand-tagline">Chartered Accountants</span>
+              <span className="brand-name">Yash Sardana &amp; Associates</span>
+              <span className="brand-tagline">Cost Accountant</span>
             </div>
           </Link>
           <button
@@ -166,11 +175,11 @@ function Navbar() {
           <div className="mobile-contact">
             <a href="tel:+919876543210" className="nav-phone-mobile">
               <PhoneIcon size={16} />
-              <span>+91 98765 43210</span>
+              <span>+91 9818783388</span>
             </a>
-            <a href="mailto:contact@ysaca.com" className="nav-phone-mobile">
+            <a href="mailto:itrysa@gmail.com" className="nav-phone-mobile">
               <MailIcon size={16} />
-              <span>contact@ysaca.com</span>
+              <span>itrysa@gmail.com</span>
             </a>
           </div>
         </nav>
@@ -184,7 +193,7 @@ function Navbar() {
             <CalendarIcon size={15} />
             <span>Book Consultation</span>
           </NavLink>
-          <p className="mobile-drawer-contact">Mon – Sat, 10:00 AM – 7:00 PM</p>
+          <p className="mobile-drawer-contact">Mon – Sat, 10:00 AM – 6:00 PM</p>
         </div>
       </aside>
     </>

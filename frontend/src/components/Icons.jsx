@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Uniform Crisp SVG Icon Library for YSA Chartered Accountants
+   Uniform 2px-Stroke Inline SVG Line Icons - YSA Chartered Accountants
    ========================================================================== */
 
 const baseProps = (size = 20, className = "") => ({
@@ -8,7 +8,7 @@ const baseProps = (size = 20, className = "") => ({
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.75,
+  strokeWidth: 2,
   strokeLinecap: "round",
   strokeLinejoin: "round",
   className,
@@ -225,11 +225,18 @@ export function StarFilledIcon({ size = 15, className = "" }) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      <polygon
+        fill="currentColor"
+        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+      />
     </svg>
   );
 }
@@ -246,8 +253,9 @@ export function LinkedInIcon({ size = 17, className = "" }) {
 
 export function XSocialIcon({ size = 16, className = "" }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    <svg {...baseProps(size, className)}>
+      <path d="M4 4l11.733 16h4.267l-11.733-16z" />
+      <path d="M4 20l6.768-6.768m2.46-2.46L20 4" />
     </svg>
   );
 }

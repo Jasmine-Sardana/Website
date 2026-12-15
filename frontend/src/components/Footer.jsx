@@ -6,9 +6,9 @@ import {
   MapPinIcon,
   ClockIcon,
   LinkedInIcon,
-  XSocialIcon,
   CheckCircleIcon,
 } from "./Icons";
+import ysaLogo from "../assets/ysa-logo.png";
 import "./Footer.css";
 
 const serviceLinks = [
@@ -39,22 +39,26 @@ function Footer() {
           {/* Brand */}
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <div className="logo-circle" aria-hidden="true">
-                <span>YSA</span>
-              </div>
+              <img
+                src={ysaLogo}
+                alt="YSA & Associates logo"
+                className="logo-img-footer"
+                width="48"
+                height="48"
+              />
               <div className="footer-brand-text">
-                <span className="footer-brand-name">YSA &amp; Associates</span>
-                <span className="footer-tagline">Chartered Accountants</span>
+                <span className="footer-brand-name">Yash Sardana &amp; Associates</span>
+                <span className="footer-tagline">Cost Accountant</span>
               </div>
             </Link>
             <p>
-              Providing strategic taxation, GST compliance, statutory audit,
-              and corporate advisory services with precision, regulatory rigor,
-              and enduring client trust.
+              Providing expert tax, GST, audit, and financial advisory services
+              with precision, integrity, and trust. Member practice regulated by
+              the Institute of Chartered Accountants of India (ICAI).
             </p>
             <div className="footer-social">
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/yash-sardana-and-associates/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YSA Chartered Accountants on LinkedIn"
@@ -63,17 +67,8 @@ function Footer() {
                 <LinkedInIcon size={17} />
               </a>
               <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YSA Chartered Accountants on X"
-                className="footer-social-link"
-              >
-                <XSocialIcon size={15} />
-              </a>
-              <a
-                href="mailto:contact@ysaca.com"
-                aria-label="Email YSA Chartered Accountants"
+                href="mailto:itrysa@gmail.com"
+                aria-label="Email YSA"
                 className="footer-social-link"
               >
                 <MailIcon size={17} />
@@ -83,20 +78,19 @@ function Footer() {
 
           {/* Quick Links */}
           <div className="footer-column">
-            <h3>Practice</h3>
+            <h3>Quick Links</h3>
             <ul>
               <li><Link to="/">Home</Link></li>
-              <li><Link to="/about">About Firm</Link></li>
+              <li><Link to="/about">About</Link></li>
               <li><Link to="/services">Services</Link></li>
-              <li><Link to="/how-we-work">How We Work</Link></li>
               <li><Link to="/book-consultation">Book Consultation</Link></li>
-              <li><Link to="/contact">Contact Us</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
 
           {/* Services */}
           <div className="footer-column">
-            <h3>Expertise</h3>
+            <h3>Services</h3>
             <ul>
               {serviceLinks.map((item) => (
                 <li key={item.label}>
@@ -108,27 +102,27 @@ function Footer() {
 
           {/* Contact */}
           <div className="footer-column">
-            <h3>Head Office</h3>
+            <h3>Contact Us</h3>
             <ul className="footer-contact">
               <li>
-                <a href="tel:+919876543210" className="footer-contact-row">
+                <a href="tel:+919818783388" className="footer-contact-row">
                   <PhoneIcon size={16} />
-                  <span>+91 98765 43210</span>
+                  <span>+91 9818783388</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:contact@ysaca.com" className="footer-contact-row">
                   <MailIcon size={16} />
-                  <span>contact@ysaca.com</span>
+                  <span>itrysa@gmail.com</span>
                 </a>
               </li>
               <li className="footer-contact-row">
                 <MapPinIcon size={16} />
-                <span>Knowledge Park IV, Greater Noida, UP 201310</span>
+                <span>Netaji Subhash Place, Delhi-110034, India</span>
               </li>
               <li className="footer-contact-row">
                 <ClockIcon size={16} />
-                <span>Mon – Sat, 10:00 AM – 7:00 PM IST</span>
+                <span>Mon – Sat, 10:00 AM – 6:00 PM</span>
               </li>
             </ul>
           </div>
@@ -137,16 +131,15 @@ function Footer() {
         {/* Newsletter Bar */}
         <div className="footer-newsletter">
           <div className="footer-newsletter-info">
-            <h3>Regulatory &amp; Tax Briefings</h3>
+            <h3>Stay Updated</h3>
             <p>
-              Receive curated circulars on Direct Tax, GST amendments, and MCA
-              compliance deadlines.
+              Subscribe for tax updates and financial insights.
             </p>
           </div>
           {subscribed ? (
             <div className="footer-newsletter-success" role="status">
               <CheckCircleIcon size={18} />
-              <span>Subscribed! You will receive our next regulatory briefing.</span>
+              <span>Subscribed! You will receive our next regulatory update.</span>
             </div>
           ) : (
             <form className="footer-newsletter-form" onSubmit={handleSubscribe}>
@@ -156,7 +149,7 @@ function Footer() {
               <input
                 id="footer-email"
                 type="email"
-                placeholder="Enter your work email"
+                placeholder="Enter your email"
                 className="footer-newsletter-input"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
@@ -169,16 +162,23 @@ function Footer() {
           )}
         </div>
 
-        {/* Bottom Legal Bar */}
+        {/* Bottom Legal & ICAI Disclaimer */}
         <div className="footer-bottom">
-          <p>
-            &copy; {currentYear} YSA &amp; Associates, Chartered Accountants. All
-            rights reserved.
-          </p>
+          <div>
+            <p className="footer-copyright">
+              &copy; {currentYear} Yash Sardana &amp; Associates. 
+              All rights reserved.
+            </p>
+            <p className="footer-disclaimer">
+              Disclaimer: The information provided on this website is solely for
+              general informational purposes and does not constitute a client
+              relationship or formal professional advice under ICAI guidelines.
+            </p>
+          </div>
           <div className="footer-bottom-links">
-            <Link to="/services">Practice Areas</Link>
-            <Link to="/how-we-work">Engagement Process</Link>
-            <Link to="/contact">Client Support</Link>
+            <Link to="/services">Services</Link>
+            <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
           </div>
         </div>
       </div>

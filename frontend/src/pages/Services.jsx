@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "../components/PageHero";
+import Reveal from "../components/Reveal";
 import {
   FileTextIcon,
   ShieldCheckIcon,
@@ -25,15 +26,15 @@ const services = [
   {
     code: "TAX-01",
     category: "Taxation & GST",
-    title: "Tax Planning & Advisory",
+    title: "Tax Filing & Planning",
     description:
-      "Comprehensive direct tax preparation, corporate structuring, and assessment representation to optimize liability within the law.",
+      "Comprehensive tax preparation and strategic planning to minimize your tax liability legally and maximize your savings.",
     Icon: FileTextIcon,
     items: [
-      "Income Tax Return (ITR) Filing",
-      "Corporate Tax & MAT Structuring",
-      "Quarterly TDS / TCS Filings",
-      "Scrutiny & Appeals Representation",
+      "Income Tax Return Filing",
+      "Tax Advisory Services",
+      "Corporate Tax Planning",
+      "TDS Compliance",
     ],
   },
   {
@@ -41,13 +42,13 @@ const services = [
     category: "Taxation & GST",
     title: "GST Services",
     description:
-      "Complete Goods & Services Tax registration, monthly return filings, ITC reconciliations, and departmental advisory.",
+      "Complete GST registration, filing, and compliance management for businesses of all sizes.",
     Icon: ShieldCheckIcon,
     items: [
-      "New GST Registration & Amendments",
-      "Monthly & Quarterly GSTR Filings",
-      "GSTR-2B Reconciliation & Audits",
-      "GST Refunds & Notice Replies",
+      "GST Registration",
+      "GST Return Filing",
+      "GST Audit & Assessment",
+      "GST Advisory",
     ],
   },
   {
@@ -55,13 +56,13 @@ const services = [
     category: "Advisory & Setup",
     title: "Business Setup & Registration",
     description:
-      "End-to-end entity incorporation, statutory registrations, and ROC secretarial compliance for domestic and foreign-owned startups.",
+      "End-to-end assistance with company registration, incorporation, and regulatory compliance.",
     Icon: BuildingIcon,
     items: [
-      "Private Limited & OPC Incorporation",
-      "LLP & Partnership Registration",
-      "MSME, Startup India & IEC Setup",
-      "Annual ROC / MCA Filings",
+      "Company Incorporation",
+      "LLP Registration",
+      "Trademark Registration",
+      "MSME Registration",
     ],
   },
   {
@@ -69,13 +70,13 @@ const services = [
     category: "Audit & Accounting",
     title: "Audit & Assurance",
     description:
-      "Independent statutory, internal, and tax audits ensuring financial statement accuracy, control hygiene, and stakeholder confidence.",
+      "Independent financial audits and assurance services for regulatory compliance and business integrity.",
     Icon: AwardIcon,
     items: [
-      "Statutory Audit (Companies Act)",
-      "Internal & Process Control Audit",
-      "Income Tax Audit (Sec 44AB)",
-      "Stock, Concurrent & Special Audits",
+      "Statutory Audit",
+      "Internal Audit",
+      "Tax Audit",
+      "Concurrent Audit",
     ],
   },
   {
@@ -83,13 +84,13 @@ const services = [
     category: "Audit & Accounting",
     title: "Accounting & Bookkeeping",
     description:
-      "Structured monthly ledger maintenance, Ind AS / IGAAP financial reporting, payroll processing, and executive MIS packs.",
+      "Professional bookkeeping, financial reporting, and comprehensive accounting support services.",
     Icon: CalculatorIcon,
     items: [
-      "Monthly Cloud Bookkeeping",
-      "P&L, Balance Sheet & Cash Flow",
-      "Board-Ready MIS Dashboards",
-      "Payroll, PF & ESIC Compliance",
+      "Financial Statements",
+      "Monthly Bookkeeping",
+      "MIS Reports",
+      "Payroll Management",
     ],
   },
   {
@@ -97,22 +98,30 @@ const services = [
     category: "Advisory & Setup",
     title: "Financial Advisory",
     description:
-      "Strategic CFO-level counsel covering capital raising readiness, business valuation, debt syndication, and risk frameworks.",
+      "Strategic financial planning and advisory services to help you achieve your business goals.",
     Icon: BriefcaseIcon,
     items: [
-      "Virtual CFO & Budgeting Support",
-      "Business Valuation & CMA Data",
-      "Financial Due Diligence",
-      "Working Capital & Risk Advisory",
+      "Investment Advisory",
+      "Business Valuation",
+      "Financial Planning",
+      "Risk Management",
     ],
   },
 ];
 
 const trustBadges = [
   { title: "ICAI Member Firm", sub: "Regulated Practice", Icon: AwardIcon },
-  { title: "GST & Direct Tax Desk", sub: "Specialist Teams", Icon: CheckCircleIcon },
-  { title: "Standards-Driven", sub: "SA & Ind AS Ready", Icon: ShieldCheckIcon },
-  { title: "Data Confidentiality", sub: "Encrypted Workflows", Icon: LockIcon },
+  {
+    title: "GST Compliance Certified",
+    sub: "Indirect Tax Desk",
+    Icon: CheckCircleIcon,
+  },
+  { title: "ISO 9001:2015 Certified", sub: "Quality Standards", Icon: ShieldCheckIcon },
+  {
+    title: "Data Security Compliant",
+    sub: "Confidential Handling",
+    Icon: LockIcon,
+  },
 ];
 
 const steps = [
@@ -120,29 +129,29 @@ const steps = [
     number: "01",
     title: "Consultation",
     description:
-      "Focused discovery call to understand your entity structure, compliance history, and commercial goals.",
-    deliverables: ["Scope Alignment", "Fee Proposal"],
+      "Initial discussion to understand your requirements, financial situation, and goals.",
+    deliverables: ["Scope Review", "Compliance Assessment"],
   },
   {
     number: "02",
     title: "Analysis",
     description:
-      "Thorough diagnostic review of historical returns, ledgers, notices, and tax exposure.",
-    deliverables: ["Gap Assessment", "Compliance Roadmap"],
+      "Thorough analysis of your financial documents, tax position, and compliance needs.",
+    deliverables: ["Document Audit", "Tax Position Review"],
   },
   {
     number: "03",
     title: "Execution",
     description:
-      "Partner-reviewed filings, reconciliations, audit fieldwork, and statutory submissions.",
-    deliverables: ["Verified Filings", "Working Papers"],
+      "Implementation of solutions with precision and expertise by our certified professionals.",
+    deliverables: ["Timely Filings", "Partner Sign-Off"],
   },
   {
     number: "04",
-    title: "Ongoing Support",
+    title: "Support",
     description:
-      "Continuous calendar monitoring, quarterly reviews, and on-call advisory throughout the year.",
-    deliverables: ["Due-Date Alerts", "MIS & Advisory"],
+      "Ongoing support and advisory for sustained success and regulatory compliance.",
+    deliverables: ["Deadline Alerts", "Ongoing Advisory"],
   },
 ];
 
@@ -158,13 +167,14 @@ function Services() {
     <>
       <PageHero
         breadcrumb="Services"
-        tag="Comprehensive Practice Areas"
-        title="Our Professional Services"
-        subtitle="From strategic tax planning and GST governance to statutory audit and virtual CFO advisory—tailored solutions for businesses and individuals."
+        tag="Comprehensive Solutions"
+        title="Our Professional"
+        accent="Services"
+        subtitle="From tax planning to financial advisory, we offer a complete suite of services designed to meet all your accounting and compliance needs."
       />
 
       {/* Certifications Strip */}
-      <section className="section section-compact section-subtle">
+      <section className="section section-compact section-blush">
         <div className="container">
           <div className="certifications-grid">
             {trustBadges.map((badge) => {
@@ -185,20 +195,28 @@ function Services() {
         </div>
       </section>
 
-      {/* Services Grid with Filter */}
+      {/* Services Card Grid */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-badge">Our Offerings</span>
-            <h2 className="section-title">Tailored Services for Every Stage</h2>
-            <p className="section-subtitle">
-              Filter by practice desk or schedule a consultation directly for
-              the engagement you need.
-            </p>
-            <div className="section-divider" />
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="eyebrow">Our Offerings</span>
+              <h2 className="section-title">
+                Tailored Services for{" "}
+                <span className="heading-accent">Every Need</span>
+              </h2>
+              <p className="section-subtitle">
+                Filter by practice area or schedule a consultation directly for
+                the service you need.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="filter-tabs" role="tablist" aria-label="Filter services by category">
+          <div
+            className="filter-tabs"
+            role="tablist"
+            aria-label="Filter services by category"
+          >
             {categories.map((category) => (
               <button
                 key={category}
@@ -214,89 +232,103 @@ function Services() {
           </div>
 
           <div className="services-grid">
-            {filteredServices.map((service) => {
+            {filteredServices.map((service, index) => {
               const IconComponent = service.Icon;
               return (
-                <article key={service.title} className="service-card">
-                  <div className="service-card-top">
-                    <div className="service-icon">
-                      <IconComponent size={22} />
+                <Reveal key={service.title} delay={index * 60}>
+                  <article className="service-card">
+                    <div className="service-card-top">
+                      <div className="service-icon">
+                        <IconComponent size={22} />
+                      </div>
+                      <span className="service-code">{service.code}</span>
                     </div>
-                    <span className="service-code">{service.code}</span>
-                  </div>
-                  <h3 className="service-title">{service.title}</h3>
-                  <p className="service-description">{service.description}</p>
-                  <ul className="service-checklist">
-                    {service.items.map((item) => (
-                      <li key={item}>
-                        <CheckIcon size={15} />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/book-consultation?service=${encodeURIComponent(service.title)}`}
-                    className="btn btn-primary service-card-cta"
-                  >
-                    <span>Book This Service</span>
-                    <ArrowRightIcon size={15} />
-                  </Link>
-                </article>
+                    <h3 className="service-title">{service.title}</h3>
+                    <p className="service-description">{service.description}</p>
+                    <ul className="service-checklist">
+                      {service.items.map((item) => (
+                        <li key={item}>
+                          <CheckIcon size={16} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to={`/book-consultation?service=${encodeURIComponent(service.title)}`}
+                      className="btn btn-primary service-card-cta"
+                    >
+                      <span>Get Started</span>
+                      <ArrowRightIcon size={15} />
+                    </Link>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Process Preview */}
-      <section className="section section-subtle">
+      {/* Integrated Numbered Step Timeline */}
+      <section className="section section-blush">
         <div className="container">
-          <div className="section-header">
-            <span className="section-badge">Engagement Workflow</span>
-            <h2 className="section-title">How We Deliver Every Mandate</h2>
-            <p className="section-subtitle">
-              A disciplined four-stage process built for audit readiness and
-              zero compliance surprises.
-            </p>
-            <div className="section-divider" />
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <span className="eyebrow">Our Process</span>
+              <h2 className="section-title">
+                How We <span className="heading-accent">Work</span>
+              </h2>
+              <p className="section-subtitle">
+                Our streamlined process ensures efficient and effective service
+                delivery at every step of your financial journey.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="process-grid">
-            {steps.map((step) => (
-              <div key={step.number} className="process-card">
-                <span className="process-step-num">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-                <ul className="process-deliverables">
-                  {step.deliverables.map((d) => (
-                    <li key={d}>
-                      <CheckIcon size={14} />
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div className="timeline">
+            {steps.map((step, index) => (
+              <Reveal key={step.number} delay={index * 70}>
+                <div className="timeline-step">
+                  <div className="timeline-marker">{step.number}</div>
+                  <div className="timeline-card">
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                    <ul className="timeline-deliverables">
+                      {step.deliverables.map((d) => (
+                        <li key={d}>
+                          <CheckIcon size={15} />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="cta">
+      {/* Maroon CTA Band */}
+      <section className="cta-band-wrap" style={{ paddingTop: "5rem" }}>
         <div className="container">
-          <h2 className="cta-title">Need Guidance Choosing the Right Mandate?</h2>
-          <p className="cta-description">
-            Speak directly with a Chartered Accountant to assess your compliance
-            scope and get a transparent retainer or engagement quote.
-          </p>
-          <div className="cta-actions">
-            <Link to="/book-consultation" className="btn btn-primary">
-              <span>Book Free Initial Consultation</span>
-              <ArrowRightIcon size={16} />
-            </Link>
-            <Link to="/contact" className="btn btn-outline-light">
-              Send an Inquiry
-            </Link>
+          <div className="cta-maroon">
+            <span className="cta-eyebrow">Expert Guidance</span>
+            <h2 className="cta-title">
+              Need Help Choosing the Right Service?
+            </h2>
+            <p className="cta-description">
+              Our experts can guide you to the best solution for your business
+              needs. Schedule a free initial consultation today.
+            </p>
+            <div className="cta-actions">
+              <Link to="/book-consultation" className="btn btn-white">
+                <span>Book Free Consultation</span>
+                <ArrowRightIcon size={16} />
+              </Link>
+              <Link to="/contact" className="btn btn-outline-light">
+                Contact Us
+              </Link>
+            </div>
           </div>
         </div>
       </section>

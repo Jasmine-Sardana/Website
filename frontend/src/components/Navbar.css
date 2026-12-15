@@ -1,73 +1,65 @@
 /* ==========================================================================
-   Navbar Component Styles - Minimalist Red, White & Black
+   Navbar Component Styles - Transparent Over Hero, Pill Nav, Blur on Scroll
    ========================================================================== */
 
 .navbar-header {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
-  transition: box-shadow var(--transition-normal), background-color var(--transition-normal);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--transition-normal),
+    backdrop-filter var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
 }
 
 .navbar-header.scrolled {
-  box-shadow: var(--shadow-sm);
-  background-color: rgba(255, 255, 255, 0.99);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--color-border);
+  box-shadow: 0 10px 30px rgba(110, 25, 28, 0.06);
 }
 
 .navbar-container {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
-/* --------------------------------------------------------------------------
-   Branding & Emblem
-   -------------------------------------------------------------------------- */
+/* Branding & Black Rounded Logo Tile */
 .navbar-brand {
   display: flex;
   align-items: center;
   gap: 0.85rem;
   text-decoration: none;
   user-select: none;
-  transition: opacity var(--transition-fast);
   flex-shrink: 0;
 }
 
-.navbar-brand:hover {
-  opacity: 0.9;
-}
-
-.logo-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-md);
-  background-color: var(--color-dark);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  border-bottom: 2px solid var(--color-primary);
+.logo-img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
   flex-shrink: 0;
-  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(110, 25, 28, 0.12);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.navbar-brand:hover .logo-circle {
-  background-color: var(--color-primary);
-  transform: translateY(-1px);
+.navbar-brand:hover .logo-img {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(155, 28, 31, 0.18);
 }
 
 .brand-text {
@@ -76,142 +68,129 @@
 }
 
 .brand-name {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
-  color: var(--color-dark);
-  letter-spacing: -0.3px;
-}
-
-.brand-name .brand-accent {
-  font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
 }
 
 .brand-tagline {
-  font-size: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-primary);
   margin-top: 2px;
 }
 
-/* --------------------------------------------------------------------------
-   Desktop Navigation
-   -------------------------------------------------------------------------- */
+/* Desktop Pill Nav Container */
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  justify-content: center;
 }
 
-.nav-links-list {
+.nav-pill-group {
   display: flex;
   align-items: center;
-  gap: 1.85rem;
+  gap: 0.25rem;
   list-style: none;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 8px 24px rgba(110, 25, 28, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.nav-item-link {
-  position: relative;
-  font-size: 0.92rem;
+.nav-pill-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
   font-weight: 500;
-  color: var(--color-text-secondary);
-  padding: 0.45rem 0.1rem;
-  transition: color var(--transition-fast);
+  color: var(--color-body);
   white-space: nowrap;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
-.nav-item-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1.5px;
-  background-color: var(--color-primary);
-  transition: width var(--transition-normal);
-}
-
-.nav-item-link:hover {
-  color: var(--color-dark);
-}
-
-.nav-item-link:hover::after {
-  width: 100%;
-}
-
-.nav-item-link.active {
+.nav-pill-link:hover {
   color: var(--color-primary);
+  background-color: var(--color-blush);
+}
+
+.nav-pill-link.active {
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary-light) 100%);
+  color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 6px 16px rgba(155, 28, 31, 0.22);
 }
 
-.nav-item-link.active::after {
-  width: 100%;
+/* Right Maroon Pill CTA */
+.navbar-cta-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   Primary Consultation CTA Button
-   -------------------------------------------------------------------------- */
 .btn-consultation {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary-light) 100%);
   color: #ffffff;
-  padding: 0.64rem 1.25rem;
-  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.35rem;
+  border-radius: var(--radius-pill);
   font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 0.1px;
-  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-button);
+  transition: transform var(--transition-fast), filter var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-consultation:hover {
-  background-color: var(--color-primary-hover);
-  box-shadow: var(--shadow-primary);
+  filter: brightness(1.06);
   transform: translateY(-1px);
-}
-
-.btn-consultation:active {
-  background-color: var(--color-primary-active);
-  transform: translateY(0);
+  box-shadow: var(--shadow-button-hover);
 }
 
 .btn-consultation.active {
-  background-color: var(--color-dark);
+  box-shadow: 0 0 0 3px var(--color-tint-pill-border), var(--shadow-button);
 }
 
-/* --------------------------------------------------------------------------
-   Mobile Hamburger Toggle
-   -------------------------------------------------------------------------- */
+/* Mobile Toggle */
 .mobile-toggle {
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   padding: 8px;
-  border-radius: var(--radius-sm);
-  background-color: transparent;
-  color: var(--color-dark);
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-ink);
   border: 1px solid var(--color-border);
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .mobile-toggle:hover {
-  background-color: var(--color-bg-subtle);
-  border-color: var(--color-border-dark);
+  background-color: var(--color-blush);
+  border-color: var(--color-tint-pill-border);
 }
 
 .hamburger-box {
-  width: 20px;
-  height: 15px;
+  width: 18px;
+  height: 14px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -221,14 +200,14 @@
 .hamburger-line {
   display: block;
   width: 100%;
-  height: 1.75px;
-  background-color: var(--color-dark);
+  height: 2px;
+  background-color: var(--color-ink);
   border-radius: 2px;
   transition: transform var(--transition-normal), opacity var(--transition-fast);
 }
 
 .mobile-toggle.is-open .hamburger-line:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(6px) rotate(45deg);
 }
 
 .mobile-toggle.is-open .hamburger-line:nth-child(2) {
@@ -237,18 +216,16 @@
 }
 
 .mobile-toggle.is-open .hamburger-line:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-6px) rotate(-45deg);
 }
 
-/* --------------------------------------------------------------------------
-   Mobile Backdrop & Navigation Drawer
-   -------------------------------------------------------------------------- */
+/* Mobile Backdrop & Drawer */
 .mobile-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(18, 18, 18, 0.45);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background-color: rgba(18, 10, 12, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   z-index: 1098;
   opacity: 0;
   visibility: hidden;
@@ -266,10 +243,10 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: 300px;
+  width: 310px;
   max-width: 86vw;
   background-color: var(--color-bg);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--shadow-elevated);
   z-index: 1099;
   flex-direction: column;
   transform: translateX(100%);
@@ -285,25 +262,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.25rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .mobile-close-btn {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-secondary);
-  font-size: 1.4rem;
+  color: var(--color-body);
+  font-size: 1.35rem;
   line-height: 1;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .mobile-close-btn:hover {
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-tint-pill);
   color: var(--color-primary);
 }
 
@@ -318,7 +295,7 @@
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .mobile-nav-item {
@@ -329,31 +306,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radius-sm);
-  color: var(--color-dark);
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
   font-size: 0.96rem;
   font-weight: 500;
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .mobile-nav-link:hover {
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-blush);
   color: var(--color-primary);
 }
 
 .mobile-nav-link.active {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-primary-light) 100%);
+  color: #ffffff;
   font-weight: 600;
-}
-
-.mobile-nav-link.active::after {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
 }
 
 .mobile-contact {
@@ -362,27 +331,30 @@
   border-top: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 
 .nav-phone-mobile {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  color: var(--color-dark);
-  padding: 0.7rem 0.9rem;
-  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-blush);
   transition: all var(--transition-fast);
 }
 
-.nav-phone-mobile:hover {
-  border-color: var(--color-primary);
+.nav-phone-mobile svg {
   color: var(--color-primary);
-  background-color: var(--color-primary-light);
+}
+
+.nav-phone-mobile:hover {
+  border-color: var(--color-tint-pill-border);
+  color: var(--color-primary);
 }
 
 .mobile-drawer-footer {
@@ -392,40 +364,36 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-blush);
 }
 
 .mobile-drawer-footer .btn-consultation {
   width: 100%;
-  padding: 0.85rem;
-  font-size: 0.94rem;
+  padding: 0.9rem;
 }
 
 .mobile-drawer-contact {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  color: var(--color-muted);
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   Responsive Breakpoints
-   -------------------------------------------------------------------------- */
+/* Responsive Breakpoints */
 @media (max-width: 1024px) {
-  .desktop-nav {
-    gap: 1.35rem;
+  .nav-pill-link {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.84rem;
   }
 
-  .nav-links-list {
-    gap: 1.2rem;
+  .btn-consultation {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.84rem;
   }
 }
 
-@media (max-width: 860px) {
-  .navbar-container {
-    padding: 0.85rem 1.25rem;
-  }
-
-  .desktop-nav {
+@media (max-width: 900px) {
+  .desktop-nav,
+  .navbar-cta-wrap {
     display: none;
   }
 
@@ -440,21 +408,15 @@
 
 @media (max-width: 480px) {
   .navbar-container {
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
   }
 
   .brand-name {
     font-size: 1.05rem;
   }
 
-  .brand-tagline {
-    font-size: 0.6rem;
-    letter-spacing: 1px;
-  }
-
-  .logo-circle {
-    width: 36px;
-    height: 36px;
-    font-size: 0.86rem;
+  .logo-img {
+    width: 40px;
+    height: 40px;
   }
 }
